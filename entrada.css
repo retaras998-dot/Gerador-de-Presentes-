@@ -1,0 +1,130 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: 'Fredoka', sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: #fff0f7;
+}
+
+.tela-entrada {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+/* IMAGEM DE FUNDO */
+.imagem-entrada {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.imagem-entrada img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ÁREA DO BOTÃO */
+.conteudo-entrada {
+    position: absolute;
+    left: 50%;
+    top: 81%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* BOTÃO COMEÇAR */
+.botao-comecar {
+    position: relative;
+    z-index: 10;
+    padding: 18px 42px;
+    border: 3px solid white;
+    border-radius: 22px;
+    background: #d94b91;
+    color: white;
+    box-shadow: 0 6px 0 #a82c68;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(22px, 4vw, 27px);
+    font-weight: 700;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.botao-comecar span {
+    margin-left: 8px;
+}
+
+.botao-comecar:hover {
+    transform: scale(1.05);
+    background: #b52f75;
+}
+
+/* CRÉDITOS */
+.creditos {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* CELULAR */
+@media (max-width: 768px) {
+    .conteudo-entrada {
+        top: 87%;
+    }
+
+    .botao-comecar {
+        padding: 14px 35px;
+        font-size: 23px;
+    }
+
+    .creditos {
+        bottom: 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ANIMAÇÃO */
+body.entrando-no-mundo .tela-entrada {
+    animation: sairEntrada 0.8s forwards;
+}
+
+@keyframes sairEntrada {
+    to {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+}
